@@ -1,6 +1,6 @@
 import { cursosRepository } from "../repositories/repository.js";
 
-export class CursoService {
+export class CursosService {
     constructor(){
         this.repository = new cursosRepository();
     }

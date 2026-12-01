@@ -1,9 +1,8 @@
 import { cursos } from "../dados/cursos.js" 
-import { CursoService } from "../services/service.js";
 
-export class CursoController {
-    constructor(){
-        this.service = service
+export class CursosController {
+    constructor(service){
+        this.service = service;
         this.atualizarCurso = this.atualizarCurso.bind(this)
         this.buscarCursoId = this.buscarCursoId.bind(this)
         this.criarCurso = this.criarCurso.bind(this)
