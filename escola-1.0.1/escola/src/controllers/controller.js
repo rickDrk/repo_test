@@ -27,17 +27,7 @@ export class CursoController {
    async atualizarCurso(req,res){
         const id = Number(req.params.id);
         const curso = cursos.find(c => c.id === id);
-        if (!curso) {
-            return res.status(404).json({ error: "Curso não encontrado" });
-        } else {
-            const { nome, cargaHoraria, nivel, preco, ativo } = req.body;
-            curso.nome = nome;
-            curso.cargaHoraria = cargaHoraria;
-            curso.nivel = nivel;
-            curso.preco = preco;
-            curso.ativo = ativo;
-            res.status(200).json(curso);
-        }
+        const cursoAtualizado = await this.service.atualizar(id,dados);
+       res.json(cursoAtualizado)
     };
-
 }
