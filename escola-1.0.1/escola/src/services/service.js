@@ -27,10 +27,7 @@ export class CursoService {
         return await this.repository.criar(dados)
     }
     async atualizar (id,dados){
-        const cursoExistente = await this.buscarPorId(dados.id)
-        if (cursoExistente){
-            throw new Error ("Curso já existe")
-        }
+        
         return await this.repository.atualizar(id,dados)
     }
 
