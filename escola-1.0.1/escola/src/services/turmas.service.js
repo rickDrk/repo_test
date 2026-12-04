@@ -1,15 +1,12 @@
-import { AppError } from "../utils/AppError.js";
-
 export class TurmasService {
-    constructor(turmasRepository, cursosRepository) {
+    constructor(turmasRepository, cursosRepository, matriculasRepository) {
         this.repository = turmasRepository;
         this.cursosRepository = cursosRepository; // injetado p/ a regra relacional
+        this.matriculasRepository = matriculasRepository;
     }
-
     async listarTodos() {
         return this.repository.listarTodos();
     }
-    
     async criar(dados) {
         // Regra 1: o curso tem de EXISTIR...
         const curso = await this.cursosRepository.buscarPorId(dados.cursoId);
@@ -21,5 +18,12 @@ export class TurmasService {
             dados.semestre);
         if (jaExiste) throw new AppError("Já existe uma turma com esse código neste semestre", 409);
         return this.repository.criar(dados);
+    }
+        async listarAlunos(turmaId) {
+        const turma = await this.repository.buscarPorId(turmaId);
+        if (!turma) throw new AppError("Turma não encontrada", 404);
+        const matriculas = await this.matriculasRepository.listarPorTurma(turmaId);
+        return matriculas.map((m) => ({ matriculaId: m.id, situacao: m.situacao, nota: m.nota,
+            aluno: m.aluno }));
     }
 }

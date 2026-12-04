@@ -1,4 +1,4 @@
-import { cursosRepository } from "../repositories/repository.js";
+
 
 export class CursosService {
     constructor(){

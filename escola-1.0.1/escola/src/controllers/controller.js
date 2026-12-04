@@ -1,4 +1,3 @@
-import { cursos } from "../dados/cursos.js" 
 
 export class CursosController {
     constructor(service){
